@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Especial para Laís</title>
+    <style>
+        :root {
+            --roxo-escuro: #4a148c;
+            --roxo-medio: #7b1fa2;
+            --roxo-claro: #f3e5f5;
+            --lilás: #e1bee7;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #4a148c linear-gradient(135deg, #6a1b9a 0%, #4a148c 100%);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- PAGINA 1: MURAL --- */
+        #pagina-mural {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 100;
+            transition: all 0.8s ease-in-out;
+            width: 90%;
+        }
+
+        .mural-foto {
+            width: 100%;
+            max-width: 320px;
+            border: 8px solid white;
+            border-bottom: 40px solid white; /* Efeito Polaroid */
+            border-radius: 4px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            transform: rotate(-2deg);
+            margin-bottom: 30px;
+        }
+
+        .mural-foto img {
+            width: 100%;
+            display: block;
+        }
+
+        .btn-abrir {
+            background: white;
+            color: var(--roxo-escuro);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- PAGINA 2: CARTÃO (ESCONDIDA) --- */
+        #pagina-cartao {
+            display: none; /* Começa escondido */
+            position: relative;
+            z-index: 100;
+            background: white;
+            width: 85%;
+            max-width: 380px;
+            border-radius: 30px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 4px solid var(--lilás);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Estilo Interno do Cartão */
+        .foto-perfil {
+            width: 90px;
+            height: 90px;
+            margin: -65px auto 10px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            object-fit: cover;
+        }
+
+        h1 { color: var(--roxo-medio); margin: 10px 0; font-size: 24px; }
+        
+        .grid-botoes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .btn-interativo {
+            background: var(--roxo-claro);
+            border: 2px solid var(--roxo-medio);
+            border-radius: 15px;
+            padding: 18px;
+            font-size: 24px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #texto-mensagem {
+            min-height: 80px;
+            color: var(--roxo-escuro);
+            font-weight: bold;
+            font-size: 16px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 15px;
+        }
+
+        /* --- ANIMAÇÕES --- */
+        .chuva {
+            position: absolute;
+            top: -50px;
+            z-index: 1;
+            font-size: 24px;
+            pointer-events: none;
+            animation: queda linear forwards;
+            -webkit-animation: queda linear forwards;
+        }
+
+        @keyframes queda { to { transform: translateY(110vh) rotate(360deg); } }
+        @-webkit-keyframes queda { to { -webkit-transform: translateY(110vh) rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="pagina-mural">
+        <div class="mural-foto">
+            <img src="./lais.jpg" alt="Mural Laís" onerror="this.src='https://via.placeholder.com/300x400?text=FOTO+DA+LAIS'">
+        </div>
+        <h2 style="color: white; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Feliz Aniversário! 💜</h2>
+        <button class="btn-abrir" onclick="irParaCartao()">Abrir Surpresa ✨</button>
+    </div>
+
+    <div id="pagina-cartao">
+        <img src="./lais.jpg" class="foto-perfil" onerror="this.src='https://via.placeholder.com/150?text=LAIS'">
+        <h1>💜 LAÍS 💜</h1>
+        <p style="color: #666; font-size: 14px;">Toque nos ícones:</p>
+        
+        <div class="grid-botoes">
+            <button class="btn-interativo" onclick="revelar('VOCÊ FOI UMA DAS MELHORES COISAS DO MEU ANO!')">✨</button>
+            <button class="btn-interativo" onclick="revelar('VOCÊ É INCRÍVEL!')">💜</button>
+            <button class="btn-interativo" onclick="revelar('SEMPRE ESTAREI AQUI PARA VOCÊ!')">🤝</button>
+            <button class="btn-interativo" onclick="revelar('OBRIGADO POR EXISTIR!')">🥺</button>
+        </div>
+
+        <div id="texto-mensagem">ESPERANDO POR VOCÊ...</div>
+    </div>
+
+    <script>
+        // Troca de páginas
+        function irParaCartao() {
+            var p1 = document.getElementById('pagina-mural');
+            var p2 = document.getElementById('pagina-cartao');
+
+            p1.style.opacity = '0';
+            p1.style.transform = 'translateY(-20px)';
+            
+            setTimeout(function() {
+                p1.style.display = 'none';
+                p2.style.display = 'block';
+                setTimeout(function() {
+                    p2.style.opacity = '1';
+                    p2.style.transform = 'scale(1)';
+                }, 50);
+            }, 800);
+        }
+
+        // Revelar mensagens
+        function revelar(txt) {
+            var msg = document.getElementById('texto-mensagem');
+            msg.style.opacity = '0';
+            setTimeout(function() {
+                msg.innerText = txt;
+                msg.style.opacity = '1';
+            }, 150);
+        }
+
+        // Chuva de itens roxos
+        function criarChuva() {
+            var div = document.createElement('div');
+            div.className = 'chuva';
+            var simbolos = ['💜', '✨', '🌸', '🔮', '🎈', '💖'];
+            div.innerText = simbolos[Math.floor(Math.random() * simbolos.length)];
+            div.style.left = Math.random() * 100 + "vw";
+            var tempo = (Math.random() * 2 + 3) + "s";
+            div.style.animationDuration = tempo;
+            div.style.webkitAnimationDuration = tempo;
+            div.style.opacity = Math.random().toString();
+            document.body.appendChild(div);
+            setTimeout(function(){ div.remove(); }, 5000);
+        }
+
+        setInterval(criarChuva, 350);
+    </script>
+</body>
+</html>
